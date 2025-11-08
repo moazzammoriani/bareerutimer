@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Countdown Timer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #00ffcc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-size: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="timer"></h1>
+
+    <h1><br><br><br>Till Bareeru is back</h1>
+    <script>
+        const timer = document.querySelector(".timer");
+
+        // Target date: 8 Dec 2025, 4:00 AM Pakistan Time (UTC+5)
+        const targetDate = new Date("2025-12-08T04:00:00+05:00").getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                timer.innerText = "Bareeru is back"
+                clearInterval(interval);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            timer.innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        updateTimer(); // initial call
+        const interval = setInterval(updateTimer, 1000);
+    </script>
+</body>
+
+</html>
